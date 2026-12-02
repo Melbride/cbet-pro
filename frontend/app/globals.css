@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #F7F8F6;
+  --foreground: #1F2937;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #F7F8F6 !important;
+  color: #1F2937;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard-shell {
+  min-height: 100vh;
+  background: #F7F8F6 !important;
+  color: #1F2937 !important;
+}
+
+.dashboard-sidebar { display: none; }
+
+.dashboard-summary {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: transparent;
+  border-color: transparent;
+}
+
+.dashboard-content-grid {
+  display: grid !important;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dashboard-plans-column,
+.dashboard-detail-column {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-shell { display: flex !important; }
+  .dashboard-sidebar {
+    display: flex !important;
+    position: sticky;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    flex: 0 0 240px;
+    justify-content: space-between;
+  }
+  .dashboard-content-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dashboard-plans-column { grid-column: span 4 / span 4; }
+  .dashboard-detail-column { grid-column: span 8 / span 8; }
+}

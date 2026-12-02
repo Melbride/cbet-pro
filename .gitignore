@@ -1,0 +1,25 @@
+# Environment variables and local credentials
+**/.env
+**/.env.*
+**/credentials.json
+**/token.json
+**/*.pem
+
+# Python
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+
+# Node.js and Next.js
+**/node_modules/
+**/.next/
+**/out/
+**/.vercel/
+**/*.tsbuildinfo
+
+# Generated documents and local build output
+backend/output/
+
+# Temporary preservation of the frontend's original Git metadata
+.frontend-git-preserved/

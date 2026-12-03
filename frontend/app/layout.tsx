@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CBET Pro",
-  description: "Create teaching plans and documents for your CBET units.",
+  title: "Scholar-Pro",
+  description: "Scholar-Pro creates teaching plans and documents for Kenyan TVET trainers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

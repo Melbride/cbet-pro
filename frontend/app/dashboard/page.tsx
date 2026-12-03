@@ -194,7 +194,7 @@ export default function DashboardPage() {
       <aside className="dashboard-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between border-r border-[#E5E7EB] bg-white px-3 py-4 lg:flex">
         <div className="mb-4 flex items-center gap-2.5 px-2">
           <WorkspaceLogoMark />
-          <span className="text-sm font-bold">CBET Pro</span>
+          <span className="text-sm font-bold">Scholar-Pro</span>
         </div>
         <nav className="space-y-1 text-sm">
           <button onClick={() => { setActiveNav("plans"); setShowStart(false); }} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 ${activeNav === "plans" ? "bg-[#EBF5EF] font-semibold text-[#1F5C3F]" : "text-slate-600 hover:bg-slate-50"}`} aria-current={activeNav === "plans" ? "page" : undefined}>
@@ -223,7 +223,7 @@ export default function DashboardPage() {
           <div className="mb-2 lg:hidden">
             <div className="flex items-center gap-2">
               <WorkspaceLogoMark />
-              <span className="text-sm font-bold">CBET Pro</span>
+              <span className="text-sm font-bold">Scholar-Pro</span>
             </div>
             <nav aria-label="Mobile navigation" className="mt-2 flex gap-2 overflow-x-auto pb-1">
               <button onClick={() => { setActiveNav("plans"); setShowStart(false); }} className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${activeNav === "plans" ? "bg-[#EBF5EF] text-[#1F5C3F]" : "bg-white text-slate-600"}`}>My plans</button>

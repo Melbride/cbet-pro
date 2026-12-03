@@ -79,7 +79,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
           <div className="flex items-center gap-2.5">
             <LogoMark />
-            <span className="text-sm font-bold">CBET Pro</span>
+            <span className="text-sm font-bold">Scholar-Pro</span>
           </div>
           <Link href="/login"
             className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
@@ -188,7 +188,7 @@ export default function LandingPage() {
 
       {/* ── Footer ── */}
       <footer className="border-t border-[#E5E7EB] py-5 text-center text-xs text-slate-400">
-        © 2026 CBET Pro · Built for Kenyan TVET trainers
+        © 2026 Scholar-Pro · Built for Kenyan TVET trainers
       </footer>
 
     </div>

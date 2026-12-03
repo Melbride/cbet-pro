@@ -120,7 +120,7 @@ export default function LoginPage() {
                 <path d="m6.5 15 2 2 4-4" />
               </svg>
             </span>
-            <span className="text-sm font-bold">CBET Pro</span>
+            <span className="text-sm font-bold">Scholar-Pro</span>
           </Link>
           <Link href="/"
             className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">

@@ -161,7 +161,7 @@ class PaymentInitiateRequest(BaseModel):
 # Public routes
 # ---------------------------------------------------------------------------
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def home():
     return {"message": "CBET SaaS API is running"}
 

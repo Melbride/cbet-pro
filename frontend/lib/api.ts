@@ -17,19 +17,7 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: {
-      ...(options.headers as Record<string, string> | undefined),
-      ...authHeaders(),
-    },
-  });
-
-  if (res.status === 401 && !path.includes("/auth/")) {
-    try { localStorage.removeItem("cbet_session"); } catch { /* SSR */ }
-    if (typeof window !== "undefined") window.location.href = "/login";
-    throw new Error("Session expired");
-  }
+  const res = await apiFetchResponse(path, options);
 
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
@@ -42,6 +30,26 @@ export async function apiFetch<T>(
   }
 
   return res.json() as Promise<T>;
+}
+
+export async function apiFetchResponse(
+  path: string,
+  options: RequestInit = {}
+): Promise<Response> {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      ...(options.headers as Record<string, string> | undefined),
+      ...authHeaders(),
+    },
+  });
+
+  if (res.status === 401 && !path.includes("/auth/")) {
+    try { localStorage.removeItem("cbet_session"); } catch { /* SSR */ }
+    if (typeof window !== "undefined") window.location.href = "/login";
+  }
+
+  return res;
 }
 
 export function apiPost<T>(path: string, body: unknown): Promise<T> {

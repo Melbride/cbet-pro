@@ -59,7 +59,9 @@ DOC_PRICES: dict[str, int] = {
 # Auth helpers
 # ---------------------------------------------------------------------------
 
-_JWT_SECRET = os.getenv("JWT_SECRET", "change-me-in-production")
+_JWT_SECRET = os.getenv("JWT_SECRET")
+if not _JWT_SECRET:
+    raise RuntimeError("JWT_SECRET must be configured")
 _JWT_ALGO   = "HS256"
 _JWT_EXP    = 60 * 24 * 30   # 30 days in minutes
 

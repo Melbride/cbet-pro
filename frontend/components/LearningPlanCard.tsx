@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/api";
+import { apiFetchResponse } from "@/lib/api";
 
 type Status = "idle" | "working" | "ready";
 
@@ -40,10 +40,9 @@ export default function LearningPlanCard({
     setError("");
     setStatus("working");
     try {
-      const res = await fetch(
-        `${API_URL}/projects/${projectId}/learning-plan`,
-        { method: "POST" }
-      );
+      const res = await apiFetchResponse(`/projects/${projectId}/learning-plan`, {
+        method: "POST",
+      });
       if (!res.ok) throw new Error(await readError(res, "Generation failed"));
       setStatus("ready");
       onGenerated?.();
@@ -57,9 +56,7 @@ export default function LearningPlanCard({
     setError("");
     setDownloading(true);
     try {
-      const res = await fetch(
-        `${API_URL}/projects/${projectId}/learning-plan/download`
-      );
+      const res = await apiFetchResponse(`/projects/${projectId}/learning-plan/download`);
       if (!res.ok) throw new Error(await readError(res, "Download failed"));
 
       const disposition = res.headers.get("Content-Disposition") ?? "";

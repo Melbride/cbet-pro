@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { API_URL, apiFetch } from "@/lib/api";
+import { apiFetch, apiFetchResponse } from "@/lib/api";
 
 type Status = "idle" | "working" | "ready";
 
@@ -42,9 +42,7 @@ function MpesaModal({
 
   async function triggerDownload() {
     try {
-      const res = await fetch(`${API_URL}/projects/${projectId}/${docPath}/download`, {
-        headers: { Authorization: `Bearer ${JSON.parse(localStorage.getItem("cbet_session") ?? "{}").token ?? ""}` },
-      });
+      const res = await apiFetchResponse(`/projects/${projectId}/${docPath}/download`);
       if (!res.ok) return;
       const disposition = res.headers.get("Content-Disposition") ?? "";
       const match = disposition.match(/filename="?([^";]+)"?/i);
@@ -232,7 +230,7 @@ export default function DocCard({
     setError("");
     setStatus("working");
     try {
-      const res = await fetch(`${API_URL}/projects/${projectId}/${path}`, {
+      const res = await apiFetchResponse(`/projects/${projectId}/${path}`, {
         method: "POST",
       });
       if (!res.ok) throw new Error(await readError(res, "Generation failed"));
@@ -248,9 +246,7 @@ export default function DocCard({
     setError("");
     setDownloading(true);
     try {
-      const res = await fetch(`${API_URL}/projects/${projectId}/${path}/download`, {
-        headers: { Authorization: `Bearer ${JSON.parse(localStorage.getItem("cbet_session") ?? "{}").token ?? ""}` },
-      });
+      const res = await apiFetchResponse(`/projects/${projectId}/${path}/download`);
       if (!res.ok) throw new Error(await readError(res, "Download failed"));
       const disposition = res.headers.get("Content-Disposition") ?? "";
       const match = disposition.match(/filename="?([^";]+)"?/i);
